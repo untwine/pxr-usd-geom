@@ -1,288 +1,103 @@
-set(PXR_PREFIX pxr/usd)
-set(PXR_PACKAGE usdGeom)
+cmake_minimum_required(VERSION 3.23...4.2)
 
-pxr_library(usdGeom
-    INCLUDE_SCHEMA_FILES
+# Default build type value.
+set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Choose the build type")
 
-    LIBRARIES
-        js
-        tf
-        plug
-        vt
-        sdf
-        trace
-        usd
-        work
-        TBB::tbb
-
-    PUBLIC_CLASSES
-        debugCodes
-        bboxCache
-        constraintTarget
-        xformCache
-        boundableComputeExtent
-        metrics
-        primvar
-        xformOp
-
-    PUBLIC_HEADERS
-        api.h
-
-
-    PRIVATE_CLASSES
-        samplingUtils
-
-    PYMODULE_CPPFILES
-        wrapBBoxCache.cpp
-        wrapConstraintTarget.cpp
-        wrapMetrics.cpp
-        wrapPrimvar.cpp
-        wrapXformCache.cpp
-        wrapXformOp.cpp
-
-    PYMODULE_FILES
-        __init__.py
-
-    DOXYGEN_FILES
-        overview.dox
-        snippets.dox
-        images/USDCurveBasisMatrix.png
-        images/USDCurveHydra.png
-        images/USDCurvePrimvars.png
-        images/USDTetMeshRightHanded.svg
-        images/USDTetMeshLeftHanded.svg
-        examples_usdGeom.cpp
+project(pxr-usd-geom
+    VERSION 0.26.11
+    HOMEPAGE_URL "https://github.com/untwine/pxr-usd-geom"
+    LANGUAGES C CXX
 )
 
-pxr_test_scripts(
-    testenv/testUsdGeomBasisCurves.py
-    testenv/testUsdGeomBackPlateAPI.py
-    testenv/testUsdGeomBBoxCache.py
-    testenv/testUsdGeomCamera.py
-    testenv/testUsdGeomComputeAtTime.py
-    testenv/testUsdGeomConstraintTarget.py
-    testenv/testUsdGeomConsts.py
-    testenv/testUsdGeomCurves.py
-    testenv/testUsdGeomExtentFromPlugins.py
-    testenv/testUsdGeomExtentTransform.py
-    testenv/testUsdGeomHermiteCurves.py
-    testenv/testUsdGeomImageable.py
-    testenv/testUsdGeomMesh.py
-    testenv/testUsdGeomMetrics.py
-    testenv/testUsdGeomMotionAPI.py
-    testenv/testUsdGeomNoPlugLoad.py
-    testenv/testUsdGeomPointInstancer.py
-    testenv/testUsdGeomPrimvar.py
-    testenv/testUsdGeomPurposeVisibility.py
-    testenv/testUsdGeomSchemata.py
-    testenv/testUsdGeomSubset.py
-    testenv/testUsdGeomTetMesh.py
-    testenv/testUsdGeomXformable.py
-    testenv/testUsdGeomXformCommonAPI.py
-)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-pxr_build_test(testUsdGeomXformCache
-    LIBRARIES
-        usd
-        usdGeom
-    CPPFILES
-        testenv/testUsdGeomXformCache.cpp
-)
+# Default options.
+option(BUILD_SHARED_LIBS "Build Shared Library" ON)
+option(BUILD_PYTHON_BINDINGS "Build Python Bindings" ON)
+option(BUILD_TESTS "Build tests" OFF)
+option(ENABLE_PRECOMPILED_HEADERS "Enable precompiled headers." OFF)
 
-
-pxr_build_test(testUsdGeomCreateAttribute
-    LIBRARIES
-        usd
-        usdGeom
-    CPPFILES
-        testenv/testUsdGeomCreateAttribute.cpp
-)
-
-pxr_build_test(testUsdGeomIsA
-    LIBRARIES
-        usd
-        usdGeom
-    CPPFILES
-        testenv/testUsdGeomIsA.cpp
-)
-
-pxr_build_test(testUsdGeomHasAPI
-    LIBRARIES
-        usd
-        usdGeom
-    CPPFILES
-        testenv/testUsdGeomHasAPI.cpp
-)
-
-pxr_register_test(testUsdGeomBackPlateAPI
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomBackPlateAPI"
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomBasisCurves
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomBasisCurves"
-    TESTENV testenv/testUsdGeomBasisCurves
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomBBoxCache
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomBBoxCache"
-    TESTENV testenv/testUsdGeomBBoxCache
-    EXPECTED_RETURN_CODE 0
-    ENV 
-        TF_DEBUG=USDGEOM_BBOX
-        USD_ASSIGN_PROTOTYPES_DETERMINISTICALLY=1
-)
-
-pxr_register_test(testUsdGeomCamera
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomCamera"
-    TESTENV testenv/testUsdGeomCamera
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomConstraintTarget
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomConstraintTarget"
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomConsts
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomConsts"
-    TESTENV testenv/testUsdGeomConsts
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomCreateAttribute
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomCreateAttribute"
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomCurves
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomCurves"
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomMesh
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomMesh"
-    TESTENV testenv/testUsdGeomMesh
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomTetMesh
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomTetMesh"
-    TESTENV testenv/testUsdGeomTetMesh
-    DIFF_COMPARE tetMeshRH.usda
-    DIFF_COMPARE tetMeshLH.usda
-)
-
-pxr_register_test(testUsdGeomMetrics
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomMetrics"
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomSubset
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomSubset"
-    TESTENV testenv/testUsdGeomSubset
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomIsA
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomIsA"
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomHasAPI
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomHasAPI"
-    EXPECTED_RETURN_CODE 0
-)
-
-# This tests functionality when usdGeom has not been loaded.  That isn't
-# possible with a monolithic library.
-if(NOT PXR_BUILD_MONOLITHIC)
-pxr_register_test(testUsdGeomNoPlugLoad
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomNoPlugLoad"
-    EXPECTED_RETURN_CODE 0
-)
+if (NOT BUILD_SHARED_LIBS)
+    add_compile_definitions(PXR_STATIC)
 endif()
 
-pxr_register_test(testUsdGeomPrimvar
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomPrimvar"
-    EXPECTED_RETURN_CODE 0
+include(GNUInstallDirs)
+
+if (NOT MSVC)
+    # Match upstream's baselines: Apple's clang and aarch64 GCC otherwise fuse multiply-adds.
+    add_compile_options(-ffp-contract=off)
+endif()
+
+if (WIN32)
+    # Prevent WinDef.h from defining min/max macros.
+    add_definitions(-DNOMINMAX)
+
+    # Exclude unnecessary Windows APIs for faster builds and fewer macro conflicts.
+    add_definitions(-DWIN32_LEAN_AND_MEAN)
+
+    # Disable /Zc:inline in VS 2019+ to retain "arch_ctor_<name>" symbols in release.
+    # https://developercommunity.visualstudio.com/t/914943
+    if (MSVC_VERSION GREATER_EQUAL 1920)
+        set(CMAKE_CXX_FLAGS "/Zc:inline- ${CMAKE_CXX_FLAGS}")
+    else()
+        set(CMAKE_CXX_FLAGS "/Zc:inline ${CMAKE_CXX_FLAGS}")
+    endif()
+
+    # Disable harmless Visual Studio warning C4003 (non-standard preprocessor).
+    # https://developercommunity.visualstudio.com/t/364698
+    set(CMAKE_CXX_FLAGS "/wd4003 ${CMAKE_CXX_FLAGS}")
+endif()
+
+find_package(pxr-js 0.26.11 EXACT REQUIRED)
+find_package(pxr-tf 0.26.11 EXACT REQUIRED)
+find_package(pxr-plug 0.26.11 EXACT REQUIRED)
+find_package(pxr-vt 0.26.11 EXACT REQUIRED)
+find_package(pxr-sdf 0.26.11 EXACT REQUIRED)
+find_package(pxr-trace 0.26.11 EXACT REQUIRED)
+find_package(pxr-usd 0.26.11 EXACT REQUIRED)
+find_package(pxr-work 0.26.11 EXACT REQUIRED)
+find_package(TBB 2017.0 REQUIRED)
+
+if(BUILD_PYTHON_BINDINGS)
+    add_compile_definitions(PXR_PYTHON_SUPPORT_ENABLED=1)
+    find_package(pxr-boost 0.26.11 EXACT REQUIRED)
+
+    if (NOT CMAKE_INSTALL_PYTHON_LIBDIR)
+        set(py_version "${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}")
+        set(CMAKE_INSTALL_PYTHON_LIBDIR
+            "${CMAKE_INSTALL_LIBDIR}/python${py_version}/site-packages"
+            CACHE INTERNAL "Installation Python library path.")
+    endif ()
+endif()
+
+add_subdirectory(src)
+
+# Build and setup tests if required.
+if (BUILD_TESTS)
+    # Python is needed to run the tests.
+    find_package(Python COMPONENTS Interpreter Development REQUIRED)
+
+    enable_testing()
+    add_subdirectory(test)
+endif()
+
+include(CMakePackageConfigHelpers)
+
+configure_package_config_file(
+    "cmake/pxr-usd-geom-config.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/pxr-usd-geom-config.cmake"
+    INSTALL_DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/cmake/pxr-usd-geom
 )
 
-pxr_register_test(testUsdGeomPointInstancer
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomPointInstancer"
-    TESTENV testenv/testUsdGeomPointInstancer
-    EXPECTED_RETURN_CODE 0
+write_basic_package_version_file(
+    "pxr-usd-geom-config-version.cmake"
+    COMPATIBILITY AnyNewerVersion
 )
 
-pxr_register_test(testUsdGeomPurposeVisibility
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomPurposeVisibility"
-    EXPECTED_RETURN_CODE 0
+install(
+    FILES
+    "${CMAKE_CURRENT_BINARY_DIR}/pxr-usd-geom-config.cmake"
+    "${CMAKE_CURRENT_BINARY_DIR}/pxr-usd-geom-config-version.cmake"
+    DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/cmake/pxr-usd-geom
 )
-
-pxr_register_test(testUsdGeomSchemata
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomSchemata"
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomXformable
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomXformable"
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomXformCache
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomXformCache"
-    EXPECTED_RETURN_CODE 0 
-)
-
-pxr_register_test(testUsdGeomXformCommonAPI
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomXformCommonAPI"
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomExtentFromPlugins
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomExtentFromPlugins"
-    TESTENV testenv/testUsdGeomExtentFromPlugins
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomExtentTransform
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomExtentTransform"
-    TESTENV testenv/testUsdGeomExtentTransform
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomComputeAtTime
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomComputeAtTime"
-    TESTENV testenv/testUsdGeomComputeAtTime
-    EXPECTED_RETURN_CODE 0
-)
-
-pxr_register_test(testUsdGeomImageable
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdGeomImageable"
-    TESTENV testenv/testUsdGeomImageable
-    EXPECTED_RETURN_CODE 0
-)
-
